@@ -6,7 +6,7 @@
 | pgvector    | 0.8.7   | 2026-10-01          | PGDG apt repo (`postgresql-18-pgvector`) |
 | VectorChord | 1.1.1   | 2026-02-28          | GitHub release `.deb`                    |
 
-Verified on 2026-11-15. pgvector is not pinned, so a later build may pick up a newer version.
+Verified on 2026-11-15. All three versions are pinned in the Dockerfile.
 
 ## What it does
 
@@ -26,7 +26,8 @@ docker run -d --name pg -e POSTGRES_PASSWORD=secret -p 5432:5432 \
   -v pgdata:/var/lib/postgresql postgres-vector
 ```
 
-To build a different VectorChord version: `docker build --build-arg VCHORD_VERSION=x.y.z -t postgres-vector .`
+To build other extension versions, override the build args:
+`docker build --build-arg PGVECTOR_VERSION=x.y.z --build-arg VCHORD_VERSION=x.y.z -t postgres-vector .`
 
 ## Releases
 
