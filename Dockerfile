@@ -35,5 +35,13 @@ RUN printf '%s\n' \
         'CREATE EXTENSION IF NOT EXISTS vchord CASCADE;' \
         > /docker-entrypoint-initdb.d/00-extensions.sql
 
-# VectorChord must be preloaded.
+# VectorChord must be preloaded. Set it in the config template that initdb copies into
+# every new cluster, so the entrypoint's temporary init server (which runs the
+# /docker-entrypoint-initdb.d scripts) has it too, regardless of the command line.
+RUN set -eux; \
+    sample=/usr/share/postgresql/postgresql.conf.sample; \
+    grep -qE "^#?shared_preload_libraries" "$sample"; \
+    sed -ri "s/^#?(shared_preload_libraries)\s*=.*/\1 = 'vchord'/" "$sample"; \
+    grep -E "^shared_preload_libraries = 'vchord'" "$sample"
+
 CMD ["postgres", "-c", "shared_preload_libraries=vchord"]
