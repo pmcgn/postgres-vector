@@ -1,18 +1,18 @@
 # postgres-vector
 
-| Component   | Version | Upstream build date | Source                                   |
-| ----------- | ------- | ------------------- | ---------------------------------------- |
-| PostgreSQL  | 18.7    | 2026-11-12          | `postgres:18.7-bookworm` (Docker Hub)    |
-| pgvector    | 0.8.7   | 2026-10-01          | PGDG apt repo (`postgresql-18-pgvector`) |
-| VectorChord | 1.1.1   | 2026-02-28          | GitHub release `.deb`                    |
+| Component   | Version  | Source                                   |
+| ----------- | -------  | ---------------------------------------- |
+| PostgreSQL  | 19.0     | `19.0-trixie` (based on Debian 13)       |
+| pgvector    | 1.0.0    | PGDG apt repo (`postgresql-19-pgvector`) |
+| VectorChord | 1.5.0    | GitHub release `.deb` (`pgsty/vchord`)   |
 
-Verified on 2026-11-15. All three versions are pinned in the Dockerfile.
+Verified on 2026-12-22. All three versions are pinned in the Dockerfile.
 
 ## What it does
 
 A Docker image for PostgreSQL with vector search: the official Postgres image plus the
 [pgvector](https://github.com/pgvector/pgvector) and
-[VectorChord](https://github.com/tensorchord/VectorChord) extensions.
+[VectorChord](https://github.com/pgsty/vchord) extensions.
 
 - Installs both extensions (amd64 and arm64).
 - Starts Postgres with `shared_preload_libraries=vchord`, which VectorChord requires.

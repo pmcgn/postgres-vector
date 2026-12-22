@@ -1,7 +1,7 @@
-FROM postgres:18.7-bookworm
+FROM postgres:19.0-trixie
 
-ARG PGVECTOR_VERSION=0.8.7
-ARG VCHORD_VERSION=1.1.1
+ARG PGVECTOR_VERSION=1.0.0
+ARG VCHORD_VERSION=1.5.0
 # Set automatically by BuildKit (amd64 / arm64)
 ARG TARGETARCH
 
@@ -9,7 +9,7 @@ ARG TARGETARCH
 # pinned to PGVECTOR_VERSION (any Debian package revision of that version).
 # The PGDG archive repo is added so the pinned version stays installable after
 # newer releases replace it in the main repo.
-# VectorChord is installed from its official .deb release.
+# VectorChord is installed from the .deb release of the pgsty/vchord fork (the only source with PG 19 builds).
 RUN set -eux; \
     arch="${TARGETARCH:-$(dpkg --print-architecture)}"; \
     codename="$(. /etc/os-release && echo "$VERSION_CODENAME")"; \
@@ -19,7 +19,7 @@ RUN set -eux; \
         > /etc/apt/sources.list.d/pgdg-archive.list; \
     apt-get update; \
     curl -fsSL -o /tmp/vchord.deb \
-        "https://github.com/tensorchord/VectorChord/releases/download/${VCHORD_VERSION}/postgresql-${PG_MAJOR}-vchord_${VCHORD_VERSION}-1_${arch}.deb"; \
+        "https://github.com/pgsty/vchord/releases/download/${VCHORD_VERSION}/postgresql-${PG_MAJOR}-vchord_${VCHORD_VERSION}-1_${arch}.deb"; \
     apt-get install -y --no-install-recommends \
         "postgresql-${PG_MAJOR}-pgvector=${PGVECTOR_VERSION}-*" \
         /tmp/vchord.deb; \
